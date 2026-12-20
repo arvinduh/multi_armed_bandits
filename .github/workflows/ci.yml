@@ -1,0 +1,23 @@
+name: CI
+
+# Re-runs the README's headline numbers on every PR and on main. Installs
+# only what the classic strategies need: TensorFlow is for the neural
+# bandit, which the test doesn't cover.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy tqdm pytest
+      - run: python -m pytest -q
